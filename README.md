@@ -18,11 +18,11 @@ likhe hain jaisay screen par nazar aate hain.
 
 ## ⬇️ Download Windows Installer
 
-Latest installer GitHub Actions se banta hai:
-[Actions → Windows Build](https://github.com/gnoorafzal/mobileledger-pro/actions)
-mein sab se naye successful run ka **MobileLedger-Pro-Windows** artifact
-download karein, zip extract karein aur `MobileLedger-Pro-Setup-1.0.0.exe`
-chalayein.
+**[MobileLedger Pro v1.0.0 Release — Installer + Urdu Tutorial download karein](https://github.com/gnoorafzal/mobileledger-pro/releases/tag/v1.0.0)**
+
+Release page se `MobileLedger-Pro-Setup-1.0.0.exe` download karke chalhayein.
+Agar Windows SmartScreen "Windows protected your PC" dikhaye to
+**More info → Run anyway** dabayein. Urdu Tutorial PDF bhi wahin mojood hai.
 
 ## Status
 
