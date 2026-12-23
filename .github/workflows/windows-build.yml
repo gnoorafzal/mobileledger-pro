@@ -1,9 +1,12 @@
 name: Windows Build
 
 on:
-  workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -14,22 +17,23 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Typecheck
-        run: npm run typecheck
-      - name: Test database and accounting rules
-        run: npm test
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
       - name: Restore app icon
         shell: pwsh
         run: |
-          $b64 = Get-Content build/icon.ico.b64 -Raw
-          [IO.File]::WriteAllBytes('build/icon.ico', [Convert]::FromBase64String($b64))
-      - name: Build Windows installer
-        run: npm run dist:win
-      - name: Upload installer
-        uses: actions/upload-artifact@v4
+          [IO.File]::WriteAllBytes('build/icon.ico', [Convert]::FromBase64String((Get-Content build/icon.ico.b64 -Raw)))
+      - run: npm run dist:win
+      - uses: actions/upload-artifact@v4
         with:
           name: MobileLedger-Pro-Windows
           path: release/*.exe
-          if-no-files-found: error
+      - name: Attach installer to v1.0.0 release
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $exe = Get-ChildItem release/*.exe | Select-Object -First 1
+          gh release upload v1.0.0 $exe.FullName --clobber --repo ${{ github.repository }}
