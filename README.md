@@ -7,6 +7,23 @@ purchases, POS sales, customers, suppliers, double-entry accounting, expenses,
 returns/exchanges, warranty/repairs, reports and local backup — in PKR, with no
 internet required for daily operations.
 
+## 📖 Urdu Tutorial Guide (PDF)
+
+**[MobileLedger Pro — Urdu Tutorial PDF download / parhein](docs/MobileLedger-Pro-Urdu-Tutorial.pdf)**
+
+31 pages ki step-by-step Urdu guide: install, setup, dashboard ka har part,
+saare 16 modules screenshots ke saath, rozana ka routine, common issues aur
+English words ki Urdu dictionary. Software ke English terms bilkul waisay hi
+likhe hain jaisay screen par nazar aate hain.
+
+## ⬇️ Download Windows Installer
+
+Latest installer GitHub Actions se banta hai:
+[Actions → Windows Build](https://github.com/gnoorafzal/mobileledger-pro/actions)
+mein sab se naye successful run ka **MobileLedger-Pro-Windows** artifact
+download karein, zip extract karein aur `MobileLedger-Pro-Setup-1.0.0.exe`
+chalayein.
+
 ## Status
 
 All 10 stages are implemented: secure Electron shell, setup wizard + login,
