@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: Inter, Manrope, ui-sans-system, system-ui, "Segoe UI", Arial, sans-serif;
+  --color-navy: #172554;
+  --color-brand: #2563eb;
+  --color-app: #f8fafc;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: var(--font-sans); background: #f8fafc; color: #0f172a; }
+.dark body { background: #020617; }
+* { box-sizing: border-box; }
+.tnum { font-variant-numeric: tabular-nums; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; border: 2px solid transparent; background-clip: padding-box; }
+input, select, textarea, button { font: inherit; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  #invoice-print, #invoice-print * { visibility: visible !important; }
+  #invoice-print {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+    background: #fff !important;
+  }
+  @page { margin: 12mm; }
+}
